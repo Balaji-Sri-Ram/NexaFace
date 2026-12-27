@@ -39,7 +39,7 @@ class EnrollRequest(BaseModel):
 
 class VerifyRequest(BaseModel):
     enrolledEmbeddings: List[List[float]] = Field(..., min_length=1)
-    threshold: float = Field(default=0.363, ge=0.1, le=0.95)
+    threshold: float = Field(default=0.52, ge=0.1, le=0.95)
     frame: Optional[str] = None
     livenessFrames: Optional[List[str]] = None
     challengeType: Optional[str] = None

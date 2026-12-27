@@ -19,10 +19,10 @@ const attendanceSettingsSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
-    // Calibrated SFace cosine similarity threshold (OpenCV Zoo benchmark = 0.363)
+    // Calibrated SFace cosine similarity threshold for real-world webcams
     faceMatchThreshold: {
       type: Number,
-      default: 0.363,
+      default: 0.52,
       min: 0.15,
       max: 0.85,
     },

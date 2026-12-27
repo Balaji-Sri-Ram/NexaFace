@@ -204,7 +204,7 @@ class FaceService:
             base = embeddings[0]
             for i in range(1, len(embeddings)):
                 sim = self.cosine_similarity(base, embeddings[i])
-                if sim < 0.25:
+                if sim < 0.40:
                     return {
                         "success": False,
                         "message": "Enrollment samples do not appear to be the same person. Please re-capture.",
@@ -394,13 +394,19 @@ class FaceService:
         live_embedding = self.extract_embedding(best_img, best_face_row)
         similarities = [self.cosine_similarity(live_embedding, ref) for ref in enrolled_embeddings]
         max_similarity = max(similarities) if similarities else 0.0
-        matched = max_similarity >= threshold
+        mean_similarity = sum(similarities) / len(similarities) if similarities else 0.0
+        # Require both best-template match and consistent average similarity across enrolled templates
+        min_mean_required = max(0.30, threshold - 0.08)
+        matched = (max_similarity >= threshold) and (
+            len(similarities) == 1 or mean_similarity >= min_mean_required
+        )
 
         return {
             "verified": bool(matched),
             "status": "verified" if matched else "mismatch",
             "message": "Face verified successfully!" if matched else "Face not matched. Please try again.",
             "similarity": round(max_similarity, 4),
+            "meanSimilarity": round(mean_similarity, 4),
             "threshold": threshold,
             "liveness": liveness_details,
         }
